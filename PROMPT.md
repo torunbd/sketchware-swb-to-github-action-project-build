@@ -1,5 +1,7 @@
 # Prompt for the AI (copy and paste)
 
+*Credit: TorunHero Studio - Mohammad Shuvo Kaium.*
+
 Upload your `.swb` first, then paste everything below the line.
 
 ---
@@ -40,7 +42,8 @@ and give it to me as a ZIP. Answer in my language.
   `minifyEnabled true`, `shrinkResources true`, `proguard-android-optimize.txt`.
 - Signing: if `System.getenv('KEYSTORE_FILE')` exists use it with `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`, storeType PKCS12.
 - **Dependencies only for what the code really imports** (check imports). Do not add Firebase, billing or ads if unused.
-- `proguard-rules.pro`: my project rules (clean out invalid paths and missing classes) plus keeps for Application, Activity, Service,
+- `gradle.properties` must also contain `android.r8.optimizedResourceShrinking=true`.
+- `proguard-rules.pro`: my project rules, but **remove blanket keep rules** such as `-keep class com.google.firebase.** { *; }`, `com.google.android.gms.**`, `com.google.gson.**`, billing, and class-member keeps like `onCreate*` (they block obfuscation); keep only narrow reflection rules (TypeToken, GenericTypeIndicator, my own model classes). Also clean out invalid paths and missing classes. Then add keeps for Application, Activity, Service,
   BroadcastReceiver, InputMethodService, StringFog, Parcelable, Serializable, native, `-dontwarn` rules, `-repackageclasses ''`,
   `-allowaccessmodification`, and Log d/v/i `-assumenosideeffects`.
 - Workflow: `workflow_dispatch` only; setup-java 17 temurin; `gradle/actions/setup-gradle@v4` with gradle-version 8.13;
