@@ -27,12 +27,20 @@ there.
 6. **Run the workflow** (Actions, then *Run workflow*) and download the AAB.
 7. **Check the DEX numbers** in Play Console before releasing.
 
+## Proven in practice
+This workflow was tested on a real Sketchware project (TorunHero Pro v2.0). The
+project was converted, built on GitHub Actions, signed, uploaded to Google Play and
+**released successfully**. In Play Console the DEX code optimisation moved from
+*Low* to *Medium* and obfuscation from 2% to 34%, and the total uncompressed DEX
+shrank from 20.3 MB to 5.97 MB. A later app with clean keep rules reached 95%
+obfuscation (see [docs/06-r8-checklist.md](docs/06-r8-checklist.md)). This is one successful case, so results can differ
+for other projects.
+
 ## Honest limitations
-- The AI-generated project is **not guaranteed to build on the first try**. Logic
-  blocks are converted to Java by interpretation, and some blocks may be
-  translated imperfectly. Expect to send the build log back and iterate.
-- It was tested only by syntax checks and resource cross-checks, not by a real
-  device build. **Test the app on a device before publishing.**
+- Every project is different. Logic blocks are converted to Java by interpretation,
+  so a block may occasionally be translated imperfectly. Expect to send the build log
+  back to the AI and iterate if the first build fails.
+- **Always test the app on a real device before publishing.**
 - Pasting a repo link into a chat does **not** always let the AI read it.
   Uploading the `.swb` file directly is the reliable method.
 - Passing the 25% rule is **not** only about build settings. Your dependencies
@@ -47,5 +55,9 @@ there.
 | [docs/03-keystore-and-signing.md](docs/03-keystore-and-signing.md) | Keystore, fingerprints, Secrets, Codespaces |
 | [docs/04-play-25-percent-rule.md](docs/04-play-25-percent-rule.md) | What the rule says and how to check it |
 | [docs/05-troubleshooting.md](docs/05-troubleshooting.md) | Common build errors |
+| [docs/06-r8-checklist.md](docs/06-r8-checklist.md) | Raise obfuscation and DEX optimisation (R8 rules) |
+
+## Credits
+**Credit: TorunHero Studio - Mohammad Shuvo Kaium built this system.**
 
 *This is a community guide, not an official Google or Sketchware document.*
